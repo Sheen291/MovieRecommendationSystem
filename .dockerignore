@@ -1,0 +1,34 @@
+# Môi trường ảo Python trên máy dev
+venv/
+.venv/
+env/
+
+# Cache của Python và bộ kiểm thử
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Dữ liệu thô, Notebook thực nghiệm và Artifacts sinh cục bộ (đã dùng Docker Volume)
+data/
+notebooks/
+artifacts/*.npz
+artifacts/*.npy
+artifacts/*.joblib
+
+# Git, IDE và cấu hình nhạy cảm cục bộ
+.git/
+.gitignore
+.idea/
+.vscode/
+.env
+*.log
+
+# Tài liệu báo cáo
+*.md
+*.pdf
+*.zip

@@ -1,0 +1,313 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ui-bg-page: #09090B;
+  --ui-bg-surface: #121216;
+  --ui-bg-subtle: #18181E;
+  --ui-accent: #F5C518;
+  --ui-accent-fg: #09090B;
+  --ui-pill-active-bg: #FAFAFA;
+  --ui-pill-active-fg: #09090B;
+  --ui-border: rgba(255, 255, 255, 0.08);
+  --ui-border-hover: rgba(255, 255, 255, 0.22);
+  --ui-radius-control: 6px;
+  --ui-radius-card: 8px;
+  --ui-radius-modal: 12px;
+
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-ppt: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  body {
+    background-color: var(--ui-bg-page);
+    @apply text-zinc-100 antialiased selection:bg-[#F5C518] selection:text-zinc-950 min-h-screen overflow-x-hidden;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, .font-heading {
+    font-family: 'Outfit', sans-serif;
+  }
+}
+
+@layer components {
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.03) 0%,
+      rgba(255, 255, 255, 0.08) 50%,
+      rgba(255, 255, 255, 0.03) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  .input-field {
+    width: 100%;
+    background-color: var(--ui-bg-subtle);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius-control);
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    color: #f4f4f5;
+    outline: none;
+    transition: border-color 0.2s var(--ease-cinematic), box-shadow 0.2s var(--ease-cinematic);
+  }
+
+  .input-field:focus {
+    border-color: rgba(250, 250, 250, 0.45);
+    box-shadow: 0 0 0 2px rgba(250, 250, 250, 0.08);
+  }
+
+  .btn-primary {
+    background-color: var(--ui-accent);
+    color: var(--ui-accent-fg);
+    border-radius: var(--ui-radius-control);
+    font-weight: 700;
+    transition: opacity 0.2s ease, transform 0.15s ease;
+  }
+  .btn-primary:hover {
+    opacity: 0.92;
+  }
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes modalBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cardRiseIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes titleSlideFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes lineExpandFromCenter {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pptFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pptPushFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pptPushFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pptZoomMorphIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes heroContentIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-modal-backdrop {
+  animation: modalBackdropIn 0.25s var(--ease-cinematic) forwards;
+}
+
+.animate-modal-card {
+  animation: modalCardIn 0.34s var(--ease-ppt) forwards;
+}
+
+.animate-fade-grid {
+  animation: pptFadeSlideUp 0.42s var(--ease-cinematic) forwards;
+}
+
+.animate-title-slide {
+  animation: titleSlideFromLeft 0.55s var(--ease-cinematic) both;
+}
+
+.animate-line-center {
+  transform-origin: center;
+  animation: lineExpandFromCenter 0.65s var(--ease-cinematic) 0.08s both;
+}
+
+.animate-route-page {
+  animation: pptFadeSlideUp 0.4s var(--ease-ppt) both;
+}
+
+.animate-ppt-push-right {
+  animation: pptPushFromRight 0.36s var(--ease-ppt) both;
+}
+
+.animate-ppt-push-left {
+  animation: pptPushFromLeft 0.36s var(--ease-ppt) both;
+}
+
+.animate-ppt-zoom-in {
+  animation: pptZoomMorphIn 0.36s var(--ease-ppt) both;
+}
+
+.animate-hero-content {
+  animation: heroContentIn 0.5s var(--ease-cinematic) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 6px;
+}
+
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #F5C518;
+  cursor: pointer;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.cinema-scrollbar::-webkit-scrollbar {
+  height: 6px;
+}
+.cinema-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 9999px;
+}
+.cinema-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(245, 197, 24, 0.45);
+  border-radius: 9999px;
+  transition: background 0.2s ease;
+}
+.cinema-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #F5C518;
+}
+.cinema-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 197, 24, 0.45) rgba(255, 255, 255, 0.06);
+}
+
+@keyframes cinemaSilkyReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.animate-cinema-reveal {
+  animation: cinemaSilkyReveal 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+

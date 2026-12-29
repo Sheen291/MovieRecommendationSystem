@@ -1,0 +1,92 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+application-local.*
+
+# Markdown Notes & Internal Docs (keep only root README.md)
+*.md
+!/README.md
+
+# Local / Experimental / Scratch Scripts & Data
+/*.py
+/*.ps1
+/*.bat
+/*.txt
+/sync_imdb_ratings
+/scratch/
+/scripts/
+/sql/
+/notebooks/
+*.ipynb
+/data/
+ml_service/benchmark_tier1_results.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+venv/
+.venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.iml
+.mvn/
+backend/mvn.cmd
+
+# Node / Frontend
+node_modules/
+dist/
+build/
+frontend/.vite/
+*.tsbuildinfo
+
+# Logs
+logs/
+*.log
+*.log.*
+
+# ML Artifacts, Model Weights & Documents
+artifacts/
+ml_service/artifacts/
+*.pkl
+*.joblib
+*.npz
+*.npy
+*.bin
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.h5
+*.docx
+*.pptx
+*.pdf
+*.xlsx
+*.zip
+*.tar.gz
+
+# IDE, Agent Tooling & OS
+.idea/
+.vscode/
+.agents/
+.claude/
+.github/
+*.DS_Store
+Thumbs.db
+desktop.ini

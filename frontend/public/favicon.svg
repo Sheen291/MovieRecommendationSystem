@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#09090B" />
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" stroke="#27272A" stroke-width="1.5" />
+  <!-- Left D + Dot from sketch -->
+  <path d="M9 17V47L21 34L9 17Z" stroke="#FAFAFA" stroke-width="3.2" stroke-linejoin="round" />
+  <circle cx="20.5" cy="45.5" r="2.2" fill="#F5C518" />
+  <!-- Middle Wing / M from sketch -->
+  <path d="M23 32L35 20V28L30 32L35 36V44L23 32Z" stroke="#FAFAFA" stroke-width="3" stroke-linejoin="round" />
+  <!-- Right Play Triangle + Alpha/Lens from sketch -->
+  <path d="M39 15.5C39 13.8 40.9 12.8 42.3 13.7L57.2 23.7C58.5 24.6 58.5 26.4 57.2 27.3L42.3 49.3C40.9 50.2 39 49.2 39 47.5V15.5Z" stroke="#F5C518" stroke-width="3.2" stroke-linejoin="round" />
+  <circle cx="46.5" cy="32" r="4.2" stroke="#FAFAFA" stroke-width="2.6" />
+  <path d="M49.5 35L53.5 39" stroke="#F5C518" stroke-width="2.6" stroke-linecap="round" />
+</svg>
+

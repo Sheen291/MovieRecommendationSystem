@@ -1,0 +1,145 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Movie Recommendation System – Docker Compose (MySQL DB + Internal ML Service)
+#
+# - Service `db`: Khởi tạo MySQL 8.0 tự động cho môi trường dev/integration.
+# - Service `ml-service`: Chỉ nằm trong mạng nội bộ (`internal`), KHÔNG mở `ports:`
+#   ra ngoài máy chủ. Spring Boot gọi qua địa chỉ: http://ml-service:8000
+# ─────────────────────────────────────────────────────────────────────────────
+
+x-logging: &default-logging
+  driver: "json-file"
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+networks:
+  internal:
+    driver: bridge
+
+volumes:
+  mysql-data:
+  ml-artifacts:
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: movie-recsys-db
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --group-concat-max-len=65536
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-movie_recsys}
+    ports:
+      # Mở cổng về localhost để dev có thể chạy script import_to_mysql.py hoặc MySQL Workbench
+      - "${MYSQL_PORT:-3307}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - internal
+    healthcheck:
+      test: [ "CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD --silent" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    logging: *default-logging
+
+  ml-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: movie-recsys/ml-service:latest
+    container_name: ml-service
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - internal
+    # KHÔNG khai báo `ports:` → cô lập hoàn toàn trong mạng nội bộ Docker
+    ports:
+      - "8000:8000"
+    # tạm thời thêm để xem swagger  
+    volumes:
+      - ./artifacts:/app/artifacts
+    environment:
+      # --- Kết nối CSDL & Bảo mật nội bộ ---
+      - DATABASE_URL=${DOCKER_DATABASE_URL:-mysql+pymysql://root:${MYSQL_ROOT_PASSWORD}@db:3306/${MYSQL_DATABASE:-movie_recsys}}
+      - INTERNAL_API_KEY=${INTERNAL_API_KEY:-}
+      # --- Cấu hình mô hình & thuật toán Hybrid ---
+      - ARTIFACTS_DIR=/app/artifacts
+      - EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
+      - HYBRID_N0=20
+      - LIKE_THRESHOLD=4.0
+      - SCORE_NORMALIZATION=rating_range
+      - DEFAULT_LIMIT=20
+      # --- Cấu hình vận hành (Timeout, Rate limit, Cooldown) ---
+      - WARMUP_TIMEOUT_SECONDS=30
+      - WARMUP_RETRIES=3
+      - RECOMMEND_RATE_LIMIT=120
+      - RETRAIN_COOLDOWN_SECONDS=60
+      - RETRAIN_TIMEOUT_SECONDS=300
+      - MAX_KEPT_MODELS=3
+    healthcheck:
+      test: [ "CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)" ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    logging: *default-logging
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: movie-recsys/backend:latest
+    container_name: movie-recsys-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      ml-service:
+        condition: service_healthy
+    networks:
+      - internal
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://db:3306/movie_recsys?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&characterEncoding=UTF-8
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=${MYSQL_ROOT_PASSWORD}
+      - APP_JWT_SECRET=${APP_JWT_SECRET}
+      - APP_ML_SERVICE_BASE_URL=http://ml-service:8000
+      - APP_ML_SERVICE_INTERNAL_KEY=${INTERNAL_API_KEY:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    healthcheck:
+      test: [ "CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8080/actuator/health || exit 1" ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+    logging: *default-logging
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: movie-recsys/frontend:latest
+    container_name: movie-recsys-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    networks:
+      - internal
+    ports:
+      - "5173:80"
+    healthcheck:
+      test: [ "CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80 || exit 1" ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    logging: *default-logging

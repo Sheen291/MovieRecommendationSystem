@@ -1,0 +1,45 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# Profile: test  (active khi chạy mvn test)
+# H2 in-memory với MODE=MySQL để tương thích syntax.
+# ddl-auto=create-drop: H2 tự tạo bảng từ entity, xóa sau test → an toàn tuyệt đối.
+# ──────────────────────────────────────────────────────────────────────────────
+
+spring:
+  datasource:
+    # NON_KEYWORDS=USER: tránh conflict vì "USER" là reserved keyword trong H2
+    url: jdbc:h2:mem:testdb;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;NON_KEYWORDS=USER
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: false
+    show-sql: false
+    open-in-view: false
+
+  h2:
+    console:
+      enabled: false
+
+app:
+  jwt:
+    # Base64-encoded 256-bit key dùng riêng cho test
+    secret: dGVzdC1zZWNyZXQta2V5LXRoYXQtaXMtYXQtbGVhc3QtMzItY2hhcnMtbG9uZy10ZXN0
+    expiration-ms: 3600000   # 1 giờ
+
+  ml-service:
+    base-url: http://localhost:9999   # WireMock / MockServer port trong test
+    internal-key: test-internal-key
+    connect-timeout-ms: 500
+    read-timeout-ms: 500
+
+logging:
+  level:
+    com.movierecsys: DEBUG
+    org.springframework.security: WARN
+
