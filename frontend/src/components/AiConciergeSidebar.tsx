@@ -349,9 +349,7 @@ export const AiConciergeSidebar: React.FC<AiConciergeSidebarProps> = ({
     setIsDragging(false);
     try {
       e.currentTarget.releasePointerCapture(e.pointerId);
-    } catch {
-      // ignore
-    }
+    } catch {}
   };
 
   const handleSend = async (customText?: string) => {

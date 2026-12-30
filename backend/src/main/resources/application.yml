@@ -102,7 +102,6 @@ logging:
     com.movierecsys: INFO
     org.springframework.security: WARN
     org.hibernate.SQL: WARN
-  # File-based logging – rotates at 10 MB, keeps 7 days of history
   file:
     name: logs/backend.log
   logback:

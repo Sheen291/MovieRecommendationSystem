@@ -28,7 +28,7 @@ public class ConciergeChatRequest {
     @NoArgsConstructor
     @AllArgsConstructor
     public static class ChatHistoryTurnDto {
-        private String sender; // "user" or "bot"
+        private String sender;
         private String text;
         private String translatedQuery;
         private List<String> matchedGenres;

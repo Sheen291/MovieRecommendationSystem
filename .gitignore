@@ -1,14 +1,11 @@
-# Environment & Secrets
 .env
 .env.*
 !.env.example
 application-local.*
 
-# Markdown Notes & Internal Docs (keep only root README.md)
 *.md
 !/README.md
 
-# Local / Experimental / Scratch Scripts & Data
 /*.py
 /*.ps1
 /*.bat
@@ -22,7 +19,6 @@ application-local.*
 /data/
 ml_service/benchmark_tier1_results.txt
 
-# Python
 __pycache__/
 *.py[cod]
 *$py.class
@@ -39,7 +35,6 @@ env/
 .coverage
 htmlcov/
 
-# Java / Maven
 target/
 *.class
 *.jar
@@ -49,19 +44,16 @@ target/
 .mvn/
 backend/mvn.cmd
 
-# Node / Frontend
 node_modules/
 dist/
 build/
 frontend/.vite/
 *.tsbuildinfo
 
-# Logs
 logs/
 *.log
 *.log.*
 
-# ML Artifacts, Model Weights & Documents
 artifacts/
 ml_service/artifacts/
 *.pkl
@@ -81,7 +73,6 @@ ml_service/artifacts/
 *.zip
 *.tar.gz
 
-# IDE, Agent Tooling & OS
 .idea/
 .vscode/
 .agents/

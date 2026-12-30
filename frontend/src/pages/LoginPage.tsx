@@ -204,9 +204,7 @@ export const LoginPage: React.FC = () => {
       setGoogleAccounts(updated);
       try {
         localStorage.setItem(SAVED_GOOGLE_ACCOUNTS_KEY, JSON.stringify(updated));
-      } catch {
-        // ignore storage errors
-      }
+      } catch {}
     }
 
     setIsGoogleChooserOpen(false);

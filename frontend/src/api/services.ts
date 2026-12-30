@@ -245,9 +245,7 @@ export const recommendApi = {
         strategy,
         eventType,
       });
-    } catch {
-      // Non-blocking telemetry call
-    }
+    } catch {}
   },
   semanticSearch: async (
     query: string,

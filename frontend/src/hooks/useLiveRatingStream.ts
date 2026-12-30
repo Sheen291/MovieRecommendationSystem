@@ -74,9 +74,7 @@ export function useLiveRatingStream() {
               }
             : old
         );
-      } catch {
-        // Ignore malformed event payloads
-      }
+      } catch {}
     });
 
     es.onerror = () => {
